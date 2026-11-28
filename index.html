@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#223927">
+  <title>Field Notes — The Rain Garden</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#walk-title">Skip to notes</a>
+  <header class="masthead">
+    <a class="brand" href="./">Field Notes <img src="./art/fern.webp" width="48" height="34" alt=""></a>
+    <nav aria-label="Journal sections">
+      <a href="#walk-title">Notes</a>
+      <a href="#draft-heading">Draft</a>
+      <a href="#export">Export</a>
+    </nav>
+  </header>
+  <main id="main">
+    <div class="workspace">
+      <section class="observations" aria-labelledby="observations-heading">
+        <header class="walk-intro">
+          <h1 id="walk-title" tabindex="-1">The Rain Garden</h1>
+          <p>Fictional sample walk</p>
+        </header>
+        <h2 id="observations-heading" class="visually-hidden" tabindex="-1">Walk notes</h2>
+        <div class="desk-actions">
+          <button id="new-note" class="primary">Add a note</button>
+          <p id="selection" class="selection" role="status"></p>
+          <button id="generate" class="outline" aria-describedby="selection sharing cloud-status">Review selected notes</button>
+        </div>
+        <p class="support" id="sharing">Tick the notes you want to review before sending them to Gemini.</p>
+        <p id="cloud-status" class="feedback" role="status"></p>
+        <div class="note-tray">
+          <ul id="cards" class="cards"></ul>
+          <p id="empty" hidden>Add a note about something you noticed.</p>
+        </div>
+        <p id="count" class="support note-count"></p>
+        <p id="note-message" class="feedback" role="status"></p>
+        <a id="draft-link" class="outline mobile-draft" href="#draft-heading">Go to draft</a>
+      </section>
+      <section class="writing" aria-labelledby="draft-heading">
+        <div class="typewriter">
+          <div id="draft-paper" class="draft-paper">
+            <h2 id="draft-heading" tabindex="-1">Walk draft</h2>
+            <label for="draft" class="visually-hidden">Your draft</label>
+            <p id="draft-hint" class="support">Write here by hand or edit a cloud draft.</p>
+            <textarea id="draft" rows="8" maxlength="10000" placeholder="Start writing…" aria-describedby="draft-hint draft-source"></textarea>
+            <p id="draft-source" class="feedback"></p>
+          </div>
+          <div class="typewriter-base">
+            <img class="machine" src="./art/typewriter.webp" alt="" width="1260" height="404" fetchpriority="high">
+            <button id="export" type="button" class="primary export-button" aria-describedby="export-hint">Export Markdown <span aria-hidden="true">↧</span></button>
+          </div>
+        </div>
+        <div class="typewriter-feedback">
+          <p id="export-hint" class="support">Downloads your draft and all walk notes, including unselected notes.</p>
+          <p id="storage-status" class="feedback" role="status"></p>
+          <p id="export-status" class="feedback" role="status"></p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <dialog id="editor" aria-labelledby="editor-heading">
+    <form id="note-form" novalidate>
+      <div class="section-head">
+        <h2 id="editor-heading">Add a note</h2>
+        <button class="quiet" id="cancel" type="button">Cancel</button>
+      </div>
+      <label for="note-text">What did you notice?</label>
+      <textarea id="note-text" name="text" rows="4" maxlength="500" required autofocus aria-describedby="note-error"></textarea>
+      <p id="note-error" class="feedback error" role="alert"></p>
+      <label for="note-title">Title <span class="optional">(optional)</span></label>
+      <input id="note-title" name="title" maxlength="72" autocomplete="off">
+      <button id="organize" type="button" class="outline" aria-describedby="title-hint device-status">Suggest a title on this device</button>
+      <p id="title-hint" class="support">Chrome uses only the text of this note to suggest a title on this device.</p>
+      <p id="device-status" class="feedback" role="status"></p>
+      <div class="editor-actions">
+        <button id="delete-note" type="button" class="danger" hidden>Delete note</button>
+        <button id="save-note" class="primary" type="submit">Save note</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="confirmation" aria-labelledby="confirm-heading" aria-describedby="confirm-copy">
+    <form method="dialog">
+      <h2 id="confirm-heading"></h2>
+      <p id="confirm-copy"></p>
+      <div id="confirm-review" hidden>
+        <h3>To send to Gemini</h3>
+        <ul id="confirm-notes" class="review-notes"></ul>
+        <details id="confirm-local">
+          <summary id="confirm-local-heading"></summary>
+          <ul id="confirm-local-notes"></ul>
+        </details>
+        <p id="confirm-status" class="feedback"></p>
+      </div>
+      <div class="editor-actions">
+        <button class="outline" value="cancel" autofocus>Cancel</button>
+        <button class="primary" value="confirm" id="confirm-action">Continue</button>
+      </div>
+    </form>
+  </dialog>
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
